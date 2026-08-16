@@ -22,6 +22,7 @@ exports.create = (req, res) => {
   // Save Tutorial in the database
   Tutorial.create(tutorial)
     .then(data => {
+      console.log("Created tutorial:\n", JSON.stringify(data, null, 2));
       res.send(data);
     })
     .catch(err => {
@@ -39,6 +40,7 @@ exports.findAll = (req, res) => {
 
   Tutorial.findAll({ where: condition })
     .then(data => {
+      console.log("Retrieved tutorials:\n", JSON.stringify(data, null, 2));
       res.send(data);
     })
     .catch(err => {
@@ -56,6 +58,7 @@ exports.findOne = (req, res) => {
   Tutorial.findByPk(id)
     .then(data => {
       if (data) {
+        console.log("Retrieved tutorial:\n", JSON.stringify(data, null, 2));
         res.send(data);
       } else {
         res.status(404).send({
@@ -79,6 +82,8 @@ exports.update = (req, res) => {
   })
     .then(num => {
       if (num == 1) {
+        console.log("Updated tutorial id:", id);
+        console.log("Update payload:\n", JSON.stringify(req.body, null, 2));
         res.send({
           message: "Tutorial was updated successfully."
         });
@@ -104,6 +109,7 @@ exports.delete = (req, res) => {
   })
     .then(num => {
       if (num == 1) {
+        console.log("Deleted tutorial id:", id);
         res.send({
           message: "Tutorial was deleted successfully!"
         });
@@ -141,6 +147,7 @@ exports.deleteAll = (req, res) => {
 exports.findAllPublished = (req, res) => {
   Tutorial.findAll({ where: { published: true } })
     .then(data => {
+      console.log("Retrieved published tutorials:\n", JSON.stringify(data, null, 2));
       res.send(data);
     })
     .catch(err => {
