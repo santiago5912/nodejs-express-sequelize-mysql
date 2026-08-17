@@ -38,7 +38,11 @@ exports.findAll = (req, res) => {
   const title = req.query.title;
   var condition = title ? { title: { [Op.like]: `%${title}%` } } : null;
 
-  Tutorial.findAll({ where: condition })
+  Tutorial.findAll({
+    attributes: ["title", "description", "published"],
+    where: condition,
+    limit: 5
+  })
     .then(data => {
       console.log("Retrieved tutorials:\n", JSON.stringify(data, null, 2));
       res.send(data);
